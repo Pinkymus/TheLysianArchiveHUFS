@@ -1,3 +1,6 @@
+// const BASE_URL = window.location.origin == "http://localhost:5500" ? "/" : "/assignments/V2/V2_4/";
+const BASE_URL = new URL(".", document.currentScript.src).pathname;
+
 const pages = {
     "/index.html": {
         title: "The Lysian Archive",
@@ -46,7 +49,7 @@ window.addEventListener("scroll", () => {
 
 
 const button_styles = document.createElement("link");
-button_styles.href = `/common-styles/buttons.css`;
+button_styles.href = BASE_URL + `common-styles/buttons.css`;
 button_styles.rel = "stylesheet";
 document.head.appendChild(button_styles);
 
@@ -100,13 +103,17 @@ async function showCharacterCards() {
 function createCharacterCard(character) {
     return `
         <article id="${character.name}-card" class="character-card">
-            ${character.image ? `<img src="${character.image}" alt="${character.name}">` : ""}
+            ${character.image ? `<img src="${assetPath(character.image)}" alt="${character.name}">` : ""}
             <div>
                 <h3>${character.name}</h3>
                 ${character.bio.map(element => `<p>${element}</p>`).join("")}
             </div>
         </article>
     `;
+}
+
+function assetPath(path) {
+    return new URL(path.replace(/^\/+/, ""), window.location.origin + BASE_URL).href;
 }
 
 // MAGNIFYER FROM HERE
@@ -258,12 +265,11 @@ function loadComponent(name) {
     if (loadedComponents.has(name)) {
         return loadedComponents.get(name);
     }
-
     /* Some components have funtionality in their respective .js file */
     const scriptPromise = new Promise((resolve, reject) => {
         const script = document.createElement("script");
 
-        script.src = `/components/${name}.js`;
+        script.src = BASE_URL + `components/${name}.js`;
         script.onload = resolve;
         script.onerror = reject;
 
@@ -279,7 +285,7 @@ function loadComponent(name) {
 
         const style = document.createElement("link");
 
-        style.href = `/components/${name}.css`;
+        style.href = BASE_URL + `components/${name}.css`;
         style.rel = "stylesheet";
         style.onload = resolve;
         style.onerror = reject;

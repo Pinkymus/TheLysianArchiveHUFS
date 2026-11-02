@@ -5,12 +5,14 @@ const applicationData = {
     featuredFanart: null,
 };
 
+const DATA_BASE_URL = new URL(".", document.currentScript.src).pathname;
+
 async function loadData() {
     const [characters, posts, fanart, featured_fanart] = await Promise.all([
-        getData("/data/characters.json"),
-        getData("/data/posts.json"),
-        getData("/data/fanart.json"),
-        getData("/data/featured-fanart.json")
+        getData("data/characters.json"),
+        getData("data/posts.json"),
+        getData("data/fanart.json"),
+        getData("data/featured-fanart.json")
     ]);
 
     applicationData.characters = characters.characters;
@@ -20,7 +22,6 @@ async function loadData() {
 }
 
 async function getData(path) {
-    const response = await fetch(path);
-    const json_result = await response.json();
-    return json_result;
+    const response = await fetch(DATA_BASE_URL + path);
+    return response.json();
 }

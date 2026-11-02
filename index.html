@@ -5,8 +5,8 @@
     <title>The Lysian Archive</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="./style.css">
-    <script src="/dataaccess.js"></script>
-    <script src="components.js"></script>
+    <script src="./dataaccess.js"></script>
+    <script src="./components.js"></script>
 </head>
 
 <body>
@@ -15,13 +15,6 @@
     </header>
 
     <main>
-        <script>
-            document.addEventListener("transitionrun", (event) => {
-                if (event.target.classList.contains("orange-button")) {
-                    console.log("Transitioning:", event.propertyName);
-                }
-            });
-        </script>
         <section class="main-section welcome-section">
 
             <h3>Welcome to</h3>
@@ -36,12 +29,12 @@
                 Explore the world, learn about its magic, meet the characters,
                 or visit the community pages.
             </p>
-            <a class="positioned orange-button lift-1" href="/pages/world.html">Begin Exploring &rarr;</a>
+            <a class="positioned orange-button lift-1" href="./pages/world.html">Begin Exploring &rarr;</a>
         </section>
 
         <section class="explore-section container">
             <article class="explore-section-card">
-                <div class="explore-section-img" style="background-image: url('/images/banner-image-9.webp');
+                <div class="explore-section-img" style="background-image: url('./images/banner-image-9.webp');
                     background-position: center 25%;">
                 </div>
 
@@ -49,7 +42,7 @@
                     <h2>The World</h2>
                     <p>Explore the nations, cities and history of Lysies.</p>
                     <div>
-                        <a href="/pages/world.html" class="orange-button-small lift-3">Explore the World &rarr;</a>
+                        <a href="./pages/world.html" class="orange-button-small lift-3">Explore the World &rarr;</a>
                     </div>
                 </div>
             </article>
@@ -62,7 +55,7 @@
                     <h2>The Magic</h2>
                     <p>Explore the aura that permiates through the Lysian Empire.</p>
                     <div>
-                        <a href="/pages/magic.html" class="orange-button-small lift-3">Explore the Aura &rarr;</a>
+                        <a href="./pages/magic.html" class="orange-button-small lift-3">Explore the Aura &rarr;</a>
                     </div>
                 </div>
             </article>
@@ -75,7 +68,7 @@
                     <h2>The Characters</h2>
                     <p>Meet all major characters from the Kat & Leo book.</p>
                     <div>
-                        <a href="/pages/characters.html" class="orange-button-small lift-3">Explore the Characters &rarr;</a>
+                        <a href="./pages/characters.html" class="orange-button-small lift-3">Explore the Characters &rarr;</a>
                     </div>
                 </div>
             </article>
@@ -85,30 +78,30 @@
             <div class="meet-the-cast-header">
                 <h2>Meet The Cast</h2>
                 <div style="width: 60%; border-top: 2px rgba(0,0,0,0.2) solid;"></div>
-                <a class="basic" href="/pages/characters.html">View all characters &rarr;</a>
+                <a class="basic" href="./pages/characters.html">View all characters &rarr;</a>
             </div>
             <div class="meet-the-cast-carousel">
-                <a class="cast-card" href="pages/characters.html#Katharina-card">
+                <a class="cast-card" href="./pages/characters.html#Katharina-card">
                     <div></div>
                     <h3>Katharina</h3>
                 </a>
-                <a class="cast-card" href="pages/characters.html#Leopold-card">
+                <a class="cast-card" href="./pages/characters.html#Leopold-card">
                     <div></div>
                     <h3>Leopold</h3>
                 </a>
-                <a class="cast-card" href="pages/characters.html#Deliah-card">
+                <a class="cast-card" href="./pages/characters.html#Deliah-card">
                     <div></div>
                     <h3>Deliah</h3>
                 </a>
-                <a class="cast-card" href="pages/characters.html#Prince Alfred-card">
+                <a class="cast-card" href="./pages/characters.html#Prince Alfred-card">
                     <div></div>
                     <h3>Alfred</h3>
                 </a>
-                <a class="cast-card" href="pages/characters.html#Sabuh-card">
+                <a class="cast-card" href="./pages/characters.html#Sabuh-card">
                     <div></div>
                     <h3>Sabuh</h3>
                 </a>
-                <a class="cast-card" href="pages/characters.html#Lian-card">
+                <a class="cast-card" href="./pages/characters.html#Lian-card">
                     <div></div>
                     <h3>Lian</h3>
                 </a>

@@ -38,11 +38,8 @@ const aura_level = [
 ]
 
 function renderAuraLevelCard() {
-    
 
     let aura_cards = aura_level.map(level => getAuraLevel(level)).join("");
-
-    console.log(aura_cards)
 
     let html = `
     <h2>The Five Levels Of Aura Control</h2>
@@ -73,9 +70,9 @@ function getAuraLevel(level) {
 
 function getAuraSwirl(level){
     let html = `
-    <img src="/images/assets/aura/${level.back}.png" class="swirl-back">
-    <img src="/images/assets/aura/${level.center}.png" class="swirl-center">
-    <img src="/images/assets/aura/${level.front}.png" class="swirl-front">
+    <img src="${BASE_URL}images/assets/aura/${level.back}.png" class="swirl-back">
+    <img src="${BASE_URL}images/assets/aura/${level.center}.png" class="swirl-center">
+    <img src="${BASE_URL}images/assets/aura/${level.front}.png" class="swirl-front">
     `
 
 

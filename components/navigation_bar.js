@@ -1,5 +1,5 @@
 function renderNavigationBar() {
-    const currentPage = window.location.pathname;
+    const currentPage = window.location.pathname.replace(BASE_URL, "/");
     const page = pages[currentPage] ?? pages["/index.html"];
 
     const html = getNavigationBar()
@@ -8,13 +8,13 @@ function renderNavigationBar() {
 }
 
 
-function getNavigationBar(){
+function getNavigationBar() {
     return `
     <nav>
     <div class="nav-menu">
 
         <div class="nav-dropdown">
-            <a href="/index.html">
+            <a href="${BASE_URL}index.html">
                 <div id="home-link" class="nav-menu-button">
                     Home
                 </div>
@@ -23,63 +23,63 @@ function getNavigationBar(){
 
         <!-- World dropdown -->
         <div class="nav-dropdown">
-            <a href="/pages/world.html">
+            <a href="${BASE_URL}pages/world.html">
                 <div id="world-link" class="nav-menu-button">
                     World
                 </div>
             </a>
             <div class="nav-dropdown-content">
-                <a href="/pages/world.html#regions">Regions</a>
-                <a href="/pages/world.html#cities">Cities</a>
-                <a href="/pages/world.html#politics">Politics</a>
-                <a href="/pages/world.html#culture">Culture</a>
+                <a href="${BASE_URL}pages/world.html#regions">Regions</a>
+                <a href="${BASE_URL}pages/world.html#cities">Cities</a>
+                <a href="${BASE_URL}pages/world.html#politics">Politics</a>
+                <a href="${BASE_URL}pages/world.html#culture">Culture</a>
             </div>
         </div>
 
         <!-- Magic dropdown -->
         <div class="nav-dropdown">
-            <a href="/pages/magic.html">
+            <a href="${BASE_URL}pages/magic.html">
                 <div id="magic-link" class="nav-menu-button">
                     Magic
                 </div>
             </a>
             <div class="nav-dropdown-content">
-                <a href="/pages/magic.html#aura">Aura</a>
-                <a href="/pages/magic.html#stones">Stones</a>
-                <a href="/pages/magic.html#brands">Brands</a>
+                <a href="${BASE_URL}pages/magic.html#aura">Aura</a>
+                <a href="${BASE_URL}pages/magic.html#stones">Stones</a>
+                <a href="${BASE_URL}pages/magic.html#brands">Brands</a>
             </div>
         </div>
 
         <!-- Character Dropdown -->
         <div class="nav-dropdown" style="width: 170px;">
-            <a href="/pages/characters.html">
+            <a href="${BASE_URL}pages/characters.html">
                 <div id="characters-link" class="nav-menu-button">
                     Characters
                 </div>
             </a>
             <div class="nav-dropdown-content" style="min-width: 170px;">
-                <a href="/pages/characters.html#Earth-characters">Earth</a>
-                <a href="/pages/characters.html#The Imperial Family-characters">The Imperial Family</a>
-                <a href="/pages/characters.html#Companions-characters">Katharina's Companions</a>
-                <a href="/pages/characters.html#Ravnsund Manor-characters">Ravnsund Manor</a>
+                <a href="${BASE_URL}pages/characters.html#Earth-characters">Earth</a>
+                <a href="${BASE_URL}pages/characters.html#The Imperial Family-characters">The Imperial Family</a>
+                <a href="${BASE_URL}pages/characters.html#Companions-characters">Katharina's Companions</a>
+                <a href="${BASE_URL}pages/characters.html#Ravnsund Manor-characters">Ravnsund Manor</a>
             </div>
         </div>
 
         <!-- Community dropdown -->
         <div class="nav-dropdown" style="width: 120px;">
-            <a href="/pages/community.html">
+            <a href="${BASE_URL}pages/community.html">
                 <div id="community-link" class="nav-menu-button">
                     Community
                 </div>
             </a>
             <div class="nav-dropdown-content" style="min-width: 120px;">
-                <a href="/pages/community.html#fanart">Fanart</a>
-                <a href="/pages/community.html#member-content">&star; Exclusive</a>
+                <a href="${BASE_URL}pages/community.html#fanart">Fanart</a>
+                <a href="${BASE_URL}pages/community.html#member-content">&star; Exclusive</a>
             </div>
         </div>
 
         <div class="nav-dropdown">
-            <a href="/pages/forums.html">
+            <a href="${BASE_URL}pages/forums.html">
                 <div id="forums-link" class="nav-menu-button">
                     Forums
                 </div>
@@ -87,7 +87,7 @@ function getNavigationBar(){
         </div>
 
         <div class="nav-dropdown">
-            <a href="/pages/login.html">
+            <a href="${BASE_URL}pages/login.html">
                 <div id="login-link" class="nav-menu-button">
                     Login
                 </div>

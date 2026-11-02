@@ -12,7 +12,7 @@
             white 0%,
             transparent 60%
         ),
-        url('/images/banner-image-2.webp');
+        url('../images/banner-image-2.webp');
 
     background-size: 100% 100%, auto 200px;
     background-position: center, bottom;

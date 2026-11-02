@@ -80,7 +80,7 @@ h2 {
         rgba(255, 255, 255, 0.4) 30vh,
         rgba(255, 255, 255, 0.4) 90vh,
         white 120vh),
-        url("/images/map-of-lysies.webp");
+        url("./images/map-of-lysies.webp");
 
     background-size: 100%;
     background-position: center 300px;
@@ -197,7 +197,7 @@ body > nav {
 
     background-image: var(
         --decoration-image,
-        url("/images/assets/Fall-Leaves.png")
+        url("./images/assets/Fall-Leaves.png")
     );
 
     background-size: contain;
@@ -382,7 +382,7 @@ body > nav {
 
 /* Lian */
 .cast-card:nth-child(6) div {
-    background-image: url("/images/characters/lian-2.webp");
+    background-image: url("./images/characters/lian-2.webp");
     background-size: 200%;
     background-position: top 13% left 50%;
 }

@@ -10,12 +10,12 @@ return `
         <p>A guide to the world of <em>Kat & Leo</em></p>
 
         <nav class="footer-navigation" aria-label="Footer navigation">
-            <a href="/index.html">Home</a>
-            <a href="/pages/world.html">World</a>
-            <a href="/pages/magic.html">Magic</a>
-            <a href="/pages/characters.html">Characters</a>
-            <a href="/pages/community.html">Community</a>
-            <a href="/pages/forums.html">Forums</a>
+            <a href="../index.html">Home</a>
+            <a href="../pages/world.html">World</a>
+            <a href="../pages/magic.html">Magic</a>
+            <a href="../pages/characters.html">Characters</a>
+            <a href="../pages/community.html">Community</a>
+            <a href="../pages/forums.html">Forums</a>
         </nav>
 
         <hr>

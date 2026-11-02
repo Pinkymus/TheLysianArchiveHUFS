@@ -1,6 +1,6 @@
 header {
     background-image: 
-    url('/images/banner-image-1.webp');
+    url('../images/banner-image-1.webp');
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
     background-size: auto 300px;
     background-repeat: no-repeat;
@@ -16,7 +16,7 @@ header {
 
 @font-face {
     font-family: 'Highcrest';
-    src: url('/fonts/Highcrest.ttf') format('truetype');
+    src: url('../fonts/Highcrest.ttf') format('truetype');
 }
 
 .title {
