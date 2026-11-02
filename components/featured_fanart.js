@@ -1,7 +1,7 @@
 // Generate the HTML for the featured artwork slides
 function getFeaturedFanart(artworks) {
     return artworks.map(art => `
-        <div style="background-image: url('${art.img}');">
+        <div style="background-image: url('${assetPath(art.img)}');">
             <div class="positioned-bottom-left">
                 <h2>${art.title}</h2>
                 <h3>by ${art.artist.name}</h3>

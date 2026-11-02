@@ -113,7 +113,14 @@ function createCharacterCard(character) {
 }
 
 function assetPath(path) {
-    return new URL(path.replace(/^\/+/, ""), window.location.origin + BASE_URL).href;
+    if (/^(https?:)?\/\//i.test(path) || /^(data:|blob:)/i.test(path)) {
+        return path;
+    }
+
+    return new URL(
+        path.replace(/^\/+/, ""),
+        window.location.origin + BASE_URL
+    ).href;
 }
 
 // MAGNIFYER FROM HERE

@@ -23,11 +23,13 @@ function getPost(post) {
 
             <div style="
                 text-align:center;
-                background-image: linear-gradient(rgba(255,255,255,0.8),rgba(255,255,255,0.8)), url(${post.img});
+                background-image: ${post.img? 
+                    `linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('${assetPath(post.img)}')`
+                    : "none"};
                 background-size: cover;
                 background-position: center;
                 overflow:hidden;
-                ">${post.img ? `<img src='${post.img}' width='auto' height='500px' style="display: block; margin: auto">` : ""}
+                ">${post.img ? `<img src='${assetPath(post.img)}' width='auto' height='500px' style="display: block; margin: auto">` : ""}
             </div>
 
             ${post.content.map(c => "<p>" + c + "</p>").join("")}

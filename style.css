@@ -662,11 +662,11 @@ body > nav {
 /* SPECIAL FONT STUFF */
 @font-face {
     font-family: 'Base12';
-    src: url('/fonts/Otherworldbase12-Regular.ttf') format('truetype');
+    src: url('./fonts/Otherworldbase12-Regular.ttf') format('truetype');
 }
 @font-face {
     font-family: 'Lysian';
-    src: url('/fonts/Comicfontotherworld-Regular.ttf') format('truetype');
+    src: url('./fonts/Comicfontotherworld-Regular.ttf') format('truetype');
 }
 
 .lysian {

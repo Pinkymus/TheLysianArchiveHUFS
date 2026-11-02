@@ -3,7 +3,7 @@ function getFanart(fanart) {
         <article class="gallery-element bordered container">
             <a ${e.link ? `href="${e.link}"` : ""} target="_blank">
                 <img class="gallery-element-img"
-                    src="${e.img}"
+                    src="${assetPath(e.img)}"
                     alt="${e.description}">
             </a>
 
