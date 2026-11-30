@@ -2210,26 +2210,3 @@ const quiz_result_cumulator = [
     round_points: 0,
     eliminated: false
 }));
-
-function initRound1Points() {
-    const letters = "ABCDEF";
-    const weights = [3, 2, 1, 0, -1, -2];
-
-    quiz_round_1.forEach((question, question_index) => {
-
-        question.answers.forEach((answer, answer_index) => {
-
-            answer.points = {};
-
-            const letter = letters[answer_index];
-
-            for (const [character, profile] of Object.entries(round_1_profiles)) {
-
-                const ranking = profile[question_index];
-                const rank = ranking.indexOf(letter);
-
-                answer.points[character] = weights[rank];
-            }
-        });
-    });
-}

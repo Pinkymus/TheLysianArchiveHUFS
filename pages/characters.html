@@ -24,17 +24,26 @@
     </header>
 
     <main>
-        <div id="character-quiz"></div>
+        <section class="main-section carousel">
+            <div style="flex:1">
+                <div id="bubble1" hidden></div>
+            </div>
+            <div id="character-quiz" style="flex:3"></div>
+            <div style="flex:1">
+                <div id="bubble2" hidden></div>
+            </div>
+        </section>
         <div id="characters-display">
         </div>
     </main>
 
     <div id="footer"></div>
     <script> 
-        loadHeader()
-        initializeCharacterCards()
-        loadCharacterQuiz()
-        loadFooter() 
+        loadHeader();
+        initializeCharacterCards();
+        loadCharacterQuiz();
+        loadBubbleCharacters();
+        loadFooter();
     </script>
 </body>
 

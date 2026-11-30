@@ -406,6 +406,7 @@ body > nav {
 
 .login-box,
 .main-section {
+    box-sizing: border-box;
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
     border-radius: 10px;
     margin-top: 10px;
@@ -671,7 +672,7 @@ body > nav {
 
 .lysian {
     font-family: 'Lysian', serif;
-    font-size: 22px;
+    font-size: 30px;
 }
 
 .base12 {

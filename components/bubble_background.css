@@ -1,0 +1,106 @@
+.bubble-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bubble-container {
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+
+    mask-image:
+        linear-gradient(to right,
+            transparent,
+            black 10%,
+            black 90%,
+            transparent
+        ),
+        linear-gradient(to bottom,
+            transparent,
+            black 10%,
+            black 90%,
+            transparent
+        );
+
+    mask-composite: intersect;
+}
+
+
+.bubble-image {
+    position: absolute;
+
+    width: var(--size);
+    height: var(--size);
+
+    left: var(--start-x);
+    bottom: calc(-1 * var(--size));
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    mask-image: radial-gradient(
+        circle at center,
+        black 50%,
+        transparent 70%
+    );
+
+    opacity: 0;
+
+    animation: bubble_frames
+        var(--duration)
+        linear
+        var(--delay)
+        infinite;
+}
+
+@keyframes bubble_frames {
+    0% {
+        bottom: calc(-1 * var(--size));
+        transform: translateX(0);
+         /* scale(0.7); */
+        opacity: 0;
+    }
+
+    15% {
+        opacity: var(--opacity);
+    }
+
+    25% {
+        transform: translateX(var(--drift));
+         /* scale(0.9); */
+    }
+
+    50% {
+        transform: translateX(0) scale(1);
+    }
+
+    75% {
+        transform: translateX(calc(-1 * var(--drift))); 
+        /* scale(1.1); */
+    }
+
+    85% {
+        opacity: var(--opacity);
+    }
+
+    100% {
+        bottom: 100%;
+        transform: translateX(0);
+         /* scale(1.2); */
+        opacity: 0;
+    }
+}
+
+
+#bubble1,
+#bubble2 {
+    min-width: 100%;
+    min-height: 100%;
+    position: relative;
+}

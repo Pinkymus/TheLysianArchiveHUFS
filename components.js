@@ -180,6 +180,8 @@ const component = {
     featuredApply: "featured_apply",
     fanartGallery: "fanart_gallery",
     characterQuiz: "character_quiz",
+    bubbleBackground: "bubble_background",
+    translationBox: "translation_box",
 
     //TODO:
     characters: "characters",
@@ -195,6 +197,7 @@ const styledComponents = new Set([
     "login",
     "navigation_bar",
     "single_carousel",
+    "bubble_background",
 ]);
 
 async function loadCharacterQuiz(){
@@ -206,6 +209,25 @@ async function loadCharacterQuiz(){
 async function loadHeader() {
     await loadComponent(component.header);
     renderHeader();
+}
+
+async function loadTranslationBox() {
+    await loadComponent(component.translationBox);
+    renderTranslationBox()
+}
+
+async function loadBubbleCharacters() {
+    await loadComponent(component.bubbleBackground)
+    const images = [
+        'https://image-cdn-prod.unvale.io/insecure/s:1600::/quality:99/aHR0cHM6Ly9kb2N1bWVudC1jZG4tbmV4dC51bnZhbGUuaW8vY2hhcmFjdGVycy9jMzQ0OWY4Yy1iZWM4LTQzMjQtYmJlMy03NWM4OWRjZTZiMTYvNTkxN2EyOTQtYzhjOC00NTkzLWEyZGMtMTFmNzczMmI5NjkyLndlYnA.webp',
+        'https://image-cdn-prod.unvale.io/insecure/s:1600::/quality:99/aHR0cHM6Ly9kb2N1bWVudC1jZG4tbmV4dC51bnZhbGUuaW8vY2hhcmFjdGVycy9kZjQ2MTc3Ni0zYzA1LTRiZjctOTQ1MS1kMTg2YmVjNjY1MjYvZmJmMmFhZWItNmI5My00ZjQ4LWE3MjQtOThiMTdmNWYwNDRkLndlYnA.webp',
+        'https://image-cdn-prod.unvale.io/insecure/s:1600::/quality:99/aHR0cHM6Ly9kb2N1bWVudC1jZG4tbmV4dC51bnZhbGUuaW8vY2hhcmFjdGVycy84YWYyNDM2ZC1jYTIzLTQzYTUtODkwYy0wNjI5MTVmNTM1MjYvYzI0MmZjOWUtYTY2OC00OGMwLWJmODMtMmNlNDljNzJmYTRiLndlYnA.webp',
+        'https://image-cdn-prod.unvale.io/insecure/s:1600::/quality:99/aHR0cHM6Ly9kb2N1bWVudC1jZG4tbmV4dC51bnZhbGUuaW8vY2hhcmFjdGVycy80YzJjMmZiNC0zZWZiLTQxODYtYTVjNC1lMjRhYmMyM2QzNzEvM2RlNTVjNWYtMDM3MS00ZDZlLThlM2MtOTZlYWRhMTdkZGFlLndlYnA.webp',
+        'https://image-cdn-prod.unvale.io/insecure/s:1600::/quality:99/aHR0cHM6Ly9kb2N1bWVudC1jZG4tbmV4dC51bnZhbGUuaW8vY2hhcmFjdGVycy80YzJjMmZiNC0zZWZiLTQxODYtYTVjNC1lMjRhYmMyM2QzNzEvNWJmMWU3ZmQtN2ExOC00ODJkLWI0N2MtODkzOTEwODg0MWE1LndlYnA.webp',
+        'https://document-cdn-next.unvale.io/characters/fa15f208-649a-4c08-b6fd-0ed3988f0388/9744072f-5416-4fda-8a46-7fefbec577a0.webp'
+    ]
+    renderBubbleBackground(images, "bubble1")
+    renderBubbleBackground(images, "bubble2")
 }
 
 async function loadFeaturedFanart() {
