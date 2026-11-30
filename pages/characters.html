@@ -21,19 +21,21 @@
     </div>
     
     <header id="header">
-        <script>loadHeader()</script>
     </header>
 
     <main>
+        <div id="character-quiz"></div>
         <div id="characters-display">
-            <script>
-                initializeCharacterCards()
-            </script>
         </div>
     </main>
 
     <div id="footer"></div>
-    <script> loadFooter() </script>
+    <script> 
+        loadHeader()
+        initializeCharacterCards()
+        loadCharacterQuiz()
+        loadFooter() 
+    </script>
 </body>
 
 </html>

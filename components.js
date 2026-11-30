@@ -179,6 +179,7 @@ const component = {
     login: "login",
     featuredApply: "featured_apply",
     fanartGallery: "fanart_gallery",
+    characterQuiz: "character_quiz",
 
     //TODO:
     characters: "characters",
@@ -195,6 +196,12 @@ const styledComponents = new Set([
     "navigation_bar",
     "single_carousel",
 ]);
+
+async function loadCharacterQuiz(){
+    await loadComponent(component.characterQuiz);
+    await loadComponent("quiz-data");
+    renderCharacterQuiz();
+}
 
 async function loadHeader() {
     await loadComponent(component.header);

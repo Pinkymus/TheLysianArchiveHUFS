@@ -74,8 +74,6 @@ function getAuraSwirl(level){
     <img src="${BASE_URL}images/assets/aura/${level.center}.png" class="swirl-center">
     <img src="${BASE_URL}images/assets/aura/${level.front}.png" class="swirl-front">
     `
-
-
     return html
 }
 
