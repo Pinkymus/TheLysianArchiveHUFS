@@ -54,6 +54,56 @@ button_styles.rel = "stylesheet";
 document.head.appendChild(button_styles);
 
 
+function initCalendarAnimation() {
+    const section = document.getElementById("explose-calendar");
+
+    const animations = section.getAnimations({ subtree: true });
+
+    let speed = 0;
+    let target_speed = 0;
+    let animation_frame = null;
+
+    // Initially stationary
+    animations.forEach(animation => {
+        animation.updatePlaybackRate(0);
+    });
+
+    section.addEventListener("mouseenter", () => {
+        target_speed = 1;
+        startAnimation();
+    });
+
+    section.addEventListener("mouseleave", () => {
+        target_speed = 0;
+        startAnimation();
+    });
+
+    function startAnimation() {
+        if (animation_frame === null) {
+            animation_frame = requestAnimationFrame(updateSpeed);
+        }
+    }
+
+    function updateSpeed() {
+        speed += (target_speed - speed) * 0.07;
+
+        //if the difference is super small just set to target
+        if (Math.abs(target_speed - speed) < 0.001) {
+            speed = target_speed;
+        }
+
+        animations.forEach(animation => {
+            animation.updatePlaybackRate(speed);
+        });
+
+        if (speed !== target_speed) {
+            animation_frame = requestAnimationFrame(updateSpeed);
+        } else {
+            animation_frame = null;
+        }
+    }
+}
+
 // CHARACTER STUFF
 async function initializeCharacterCards() {
     await loadData();
@@ -182,6 +232,8 @@ const component = {
     characterQuiz: "character_quiz",
     bubbleBackground: "bubble_background",
     translationBox: "translation_box",
+    mathBox: "math_box",
+    calendar: "calendar",
 
     //TODO:
     characters: "characters",
@@ -214,6 +266,17 @@ async function loadHeader() {
 async function loadTranslationBox() {
     await loadComponent(component.translationBox);
     renderTranslationBox()
+}
+
+async function loadMathBox() {
+    await loadComponent(component.mathBox);
+    renderMathBox()
+}
+
+async function loadCalendar() {
+    await loadComponent(component.calendar);
+    await loadComponent("calendar-date");
+    renderCalendar();
 }
 
 async function loadBubbleCharacters() {

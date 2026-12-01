@@ -419,6 +419,75 @@ body > nav {
     border-radius: 10px;
 }
 
+.bordered-orange {
+    box-shadow: 0 0 4px var(--orange-primary);
+    border-radius: 10px;
+    color: var(--orange-primary);
+}
+
+.bordered-red {
+    box-shadow: 0 0 4px rgb(255, 71, 71);
+    border-radius: 10px;
+    color: rgb(255, 71, 71);
+}
+
+
+.bordered-green {
+    box-shadow: 0 0 4px rgb(0, 231, 69);
+    border-radius: 10px;
+    color: rgb(0, 231, 69);
+}
+
+.bordered-purple {
+    box-shadow: 0 0 4px rgb(155, 0, 194);
+    border-radius: 10px;
+}
+
+
+.calendar-day-symbols {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 1.5em;
+}
+
+.calendar-symbol {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.calendar-symbol.birthday {
+    color: rgb(255, 71, 71);
+}
+
+.calendar-symbol.festival {
+    color: rgb(0, 231, 69);
+}
+
+.calendar-symbol.historical {
+    color: rgb(155, 0, 194);
+}
+
+.calendar-symbol.story {
+    color: steelblue;
+}
+
+.calendar-symbol.personal {
+    color: var(--orange-primary);
+}
+
+
+
+
+.padded-small {
+    padding: 20px;
+}
+
+.centered{
+    text-align: center;
+}
+
 .sub-section{
     border-radius: 10px;
     margin-top: 10px;
@@ -618,6 +687,15 @@ body > nav {
     color: rgba(0, 0, 0, 0.4);
 }
 
+.fancy-lable input[type="date"] + label {
+    top: 12px;
+    transform: translateY(0);
+    font-size: 12px;
+}
+
+#almanac .fancy-lable {
+    width: 85%;
+}
 
 /* MAP MAGNIFIER */
 
@@ -764,4 +842,95 @@ body > nav {
 
 [hidden] {
     display: none !important;
+}
+
+
+
+
+
+.almanac-symbol {
+    width: 100%;
+    color: #CBA568;
+    fill: none;
+    stroke: currentColor;
+}
+
+/* All rotating components */
+.almanac-outer-ring,
+.almanac-orbital-ring,
+.almanac-inner-ring,
+.almanac-center {
+    transform-box: view-box;
+    transform-origin: 170px 68px;
+
+    animation-name: almanac-spin;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-play-state: running;
+}
+
+/* Individual rotation speeds and directions */
+
+.almanac-outer-ring {
+    animation-duration: 24s;
+}
+
+.almanac-orbital-ring {
+    animation-duration: 18s;
+    animation-direction: reverse;
+}
+
+.almanac-inner-ring {
+    animation-duration: 12s;
+}
+
+.almanac-center {
+    animation-duration: 30s;
+    animation-direction: reverse;
+}
+
+/* Activate the animations when hovering over the card */
+
+#explose-calendar.animated .almanac-symbol g {
+    animation-play-state: running;
+}
+
+@keyframes almanac-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .almanac-symbol g {
+        animation: none;
+    }
+}
+
+.almanac-clock {
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
+    margin: 5px 0;
+    letter-spacing: 2px;
+}
+
+.almanac-top-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.almanac-top-bar > * {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    justify-content: center;
 }

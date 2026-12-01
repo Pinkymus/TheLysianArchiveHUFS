@@ -1,3 +1,13 @@
+a.none,
+button.none,
+input.none{
+    background-color: transparent;
+    border: none;
+    text-decoration: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
 a.basic,
 button.basic,
 input.basic,
@@ -11,6 +21,10 @@ input[type="file"]::file-selector-button {
     cursor: pointer;
 }
 
+
+a:hover.none,
+button:hover.none,
+input:hover.none,
 a:hover.basic,
 button:hover.basic,
 input:hover.basic,

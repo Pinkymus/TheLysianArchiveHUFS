@@ -69,6 +69,6 @@
     border-radius: 0 0 15px 15px;
 }
 
-.nav-dropdown-content:last-child a:hover {
+.nav-dropdown-content a:last-child:hover {
     border-radius: 0 0 15px 15px;
 }
