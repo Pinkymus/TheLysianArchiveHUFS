@@ -29,6 +29,10 @@ const pages = {
     "/pages/login.html": {
         title: "Login",
         active: "login-link"
+    },
+    "/pages/account.html": {
+        title: "Your Account",
+        active: "account-link"
     }
 };
 
@@ -234,7 +238,6 @@ const component = {
     translationBox: "translation_box",
     mathBox: "math_box",
     calendar: "calendar",
-
     //TODO:
     characters: "characters",
     forum: "forum",

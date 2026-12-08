@@ -5,6 +5,21 @@ function renderNavigationBar() {
     const html = getNavigationBar()
     document.getElementById("navbar").innerHTML = html;
     document.getElementById(page.active).classList.add("active");
+    document.getElementById("navbar").querySelector("#logout-link")
+    ?.addEventListener("click", async event => {
+        event.preventDefault();
+
+        try {
+            await Auth.logout();
+
+            window.location.href =
+                `${BASE_URL}pages/login.html`;
+
+        } catch (error) {
+            console.error(error);
+            alert("Unable to log out.");
+        }
+    });
 }
 
 
@@ -86,14 +101,30 @@ function getNavigationBar() {
             </a>
         </div>
 
-        <div class="nav-dropdown">
-            <a href="${BASE_URL}pages/login.html">
-                <div id="login-link" class="nav-menu-button">
-                    Login
+        ${
+            Auth.isAuthenticated ? 
+            `
+            <div class="nav-dropdown" style="min-width: 100px;">
+                <a href="${BASE_URL}pages/account.html">
+                    <div id="account-link" class="nav-menu-button">
+                        Account
+                    </div>
+                </a>
+                <div class="nav-dropdown-content" style="min-width: 100px;">
+                    <a href="${BASE_URL}index.html">Logout</a>
                 </div>
-            </a>
-        </div>
-
+            </div>
+            ` : 
+            `
+            <div class="nav-dropdown">
+                <a href="${BASE_URL}pages/login.html">
+                    <div id="login-link" class="nav-menu-button">
+                        Login
+                    </div>
+                </a>
+            </div>
+            `
+        }
     </div>
 </nav>
     `

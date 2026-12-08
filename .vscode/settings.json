@@ -1,0 +1,19 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 3306,
+            "driver": "MySQL",
+            "name": "TheLysianArchiveDEMO",
+            "username": "root",
+            "password": "#7+9qe1p`wQ;8a`?k1QM",
+            "database": "northwind"
+        }
+    ]
+}

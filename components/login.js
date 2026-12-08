@@ -113,8 +113,31 @@ function initLogin(parent) {
 
     // TODO: For now Login does nothing upon submit
     parent.querySelector("#login-form")
-        .addEventListener("submit", event => {
+        .addEventListener("submit", async event => {
             event.preventDefault();
+             const username = parent.querySelector(
+            "#username"
+        ).value;
+
+        const password = parent.querySelector(
+            "#password"
+        ).value;
+
+        try {
+            const result = await Auth.login(
+                username,
+                password
+            );
+
+            if (result.success) {
+                window.location.href = "account.html";
+            } else {
+                alert(result.error);
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Unable to connect to the server.");
+        }
         });
     
     // TODO: For now Register does nothing upon submit

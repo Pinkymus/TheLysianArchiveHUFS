@@ -5,14 +5,13 @@
     <title>The Lysian Archive</title>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../style.css">
+    <script src="../auth.js"></script>
     <script src="../dataaccess.js"></script>
     <script src="../components.js"></script>
 </head>
 
 <body class="world-page-background">
-    <header id="header">
-        <script>loadHeader()</script>
-    </header>
+    <header id="header"></header>
 
 
     <main>
@@ -268,6 +267,7 @@
 
     <div id="footer"></div>
     <script> 
+        loadHeader()
         loadTranslationBox()
         loadMathBox()
         loadCalendar()
