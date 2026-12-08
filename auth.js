@@ -40,15 +40,18 @@ const Auth = {
     },
 
     async logout() {
-        if (this.demoMode) return;
+        const response = await fetch(
+            `${BASE_URL}api/logout.php`,
+            {
+                method: "POST"
+            }
+        );
 
-        const response = await fetch("../api/logout.php", {
-            method: "POST"
-        });
-
-        if (response.ok) {
-            this.user = null;
+        if (!response.ok) {
+            throw new Error("Logout failed.");
         }
+
+        this.user = null;
     },
 
     isAuthenticated() {

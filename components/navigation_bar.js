@@ -5,10 +5,10 @@ function renderNavigationBar() {
     const html = getNavigationBar()
     document.getElementById("navbar").innerHTML = html;
     document.getElementById(page.active).classList.add("active");
-    document.getElementById("navbar").querySelector("#logout-link")
+    document.getElementById("navbar").querySelector("#logout-link-a")
     ?.addEventListener("click", async event => {
         event.preventDefault();
-
+        console.log("Log me out plz")
         try {
             await Auth.logout();
 
@@ -102,7 +102,7 @@ function getNavigationBar() {
         </div>
 
         ${
-            Auth.isAuthenticated ? 
+            Auth.isAuthenticated() ? 
             `
             <div class="nav-dropdown" style="min-width: 100px;">
                 <a href="${BASE_URL}pages/account.html">
@@ -111,7 +111,8 @@ function getNavigationBar() {
                     </div>
                 </a>
                 <div class="nav-dropdown-content" style="min-width: 100px;">
-                    <a href="${BASE_URL}index.html">Logout</a>
+                    <a href="${BASE_URL}index.html" id="logout-link-a"
+                    >Logout </a>
                 </div>
             </div>
             ` : 
