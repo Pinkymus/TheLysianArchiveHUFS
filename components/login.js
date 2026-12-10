@@ -46,12 +46,6 @@ function getLogin() {
                     </div>
 
                     <div class="fancy-lable">
-                        <input type="email" id="email"
-                            placeholder="email@example.com" required>
-                        <label for="email">Your email</label>
-                    </div>
-
-                    <div class="fancy-lable">
                         <input type="password" id="new-password-1"
                             placeholder="*********" required>
                         <label for="new-password-1">New password</label>
@@ -62,6 +56,8 @@ function getLogin() {
                             placeholder="*********" required>
                         <label for="new-password-2">New password again</label>
                     </div>
+
+                    <p id="error-message" class="form-error" role="alert"></p>
 
                     <input class="basic" type="submit" value="Register">
                     <input class="basic" type="reset" value="Cancel">
@@ -142,12 +138,15 @@ function initLogin(parent) {
     
     // TODO: For now Register does nothing upon submit
     parent.querySelector("#register-form")
-        .addEventListener("submit", event => {
+        .addEventListener("submit", async event => {
             event.preventDefault();
+
+            const username = parent.querySelector("#newusername");
 
             // Your new password should be enter indentical both times
             const password1 = parent.querySelector("#new-password-1");
             const password2 = parent.querySelector("#new-password-2");
+
             if (password1.value !== password2.value) {
                 password2.setCustomValidity("Passwords must match.");
                 password2.reportValidity();
@@ -156,6 +155,44 @@ function initLogin(parent) {
             password2.setCustomValidity("");
 
             // TODO: Implement actual account registration
+            const response = await fetch(`../api/register.php`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username.value,
+                    password: password1.value,
+                    password_again: password2.value
+                })
+            });
+
+            console.log(response);
+            const result = await response.json();
+
+            if (!result.success) {
+                document.getElementById("error-message").textContent =
+                    result.message;
+
+                return;
+            }
+
+
+            try {
+                const result = await Auth.login(
+                    username.value,
+                    password1.value
+                );
+
+                if (result.success) {
+                    window.location.href = "account.html";
+                } else {
+                    alert(result.error);
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Unable to connect to the server.");
+            }
         });
 
     // Clear password validation when editing
@@ -164,7 +201,6 @@ function initLogin(parent) {
             event.target.setCustomValidity("");
         });
 }
-
 
 
 const randomUsernames = [

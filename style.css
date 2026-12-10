@@ -443,6 +443,65 @@ body > nav {
     border-radius: 10px;
 }
 
+/* MEMBER CONTENT */
+
+.member-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.member-content hr {
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    margin: 25px 0;
+}
+
+.member-eyebrow {
+    color: var(--orange-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.member-letter {
+    max-width: 650px;
+    margin: auto;
+    text-align: left;
+}
+
+.member-signature {
+    font-style: italic;
+    font-size: 1.3rem;
+    text-align: right;
+}
+
+.chapter-preview {
+    max-height: 350px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    max-width: 650px;
+    margin: 20px auto;
+
+    background-color: rgba(0, 0, 0, 0.015);
+    text-align: left;
+    scrollbar-width: thin;
+}
+
+.chapter-preview * {
+    font-family: Georgia, serif;
+}
+
+.chapter-preview p {
+    font-size: 1.05rem;
+}
+
+.member-footer {
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.5);
+}
+
 
 .calendar-day-symbols {
     display: flex;

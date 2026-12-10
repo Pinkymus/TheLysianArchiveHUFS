@@ -16,9 +16,10 @@ function getPost(post) {
     all_comments += post.comments.map(c => getComment(c, post.id)).join("<hr>");
 
     return `
-        <article id="${post_id}" class="forum-post">
-            <h2>${post.title}</h2>
-            <h3>${post.poster}</h3>
+        <article id="${post_id}"
+         class="forum-post ${post.liked ? "liked" : ""}">
+            <h2>${escapeHtml(post.title)}</h2>
+            <h3>${escapeHtml(post.poster)}</h3>
             <div  class="date">${new Date(post.date).toLocaleString("en-GB")}</div>
 
             <div style="
@@ -32,51 +33,111 @@ function getPost(post) {
                 ">${post.img ? `<img src='${assetPath(post.img)}' width='auto' height='500px' style="display: block; margin: auto">` : ""}
             </div>
 
-            ${post.content.map(c => "<p>" + c + "</p>").join("")}
+            ${post.content.map(c => `<p>${escapeHtml(c)}</p>`).join("")}
             <p class="likes">
                 ${getCommentButton(post.comments.length, post_id)}
-                ${getLikeButton(post.likes, post_id)}
+                ${getLikeButton(post.likes, post_id, post.id)}
             </p>
             <div class="forum-comment-section">
                 ${all_comments}
-                <form onsubmit="submitComment(event, 0)">
-                    <textarea id="${post_id}-comment-field" name="comment" rows="3" placeholder="Write a comment..."></textarea>   
-                    <button type="submit">Comment</button>
-                </form>
+                ${getCommentForm(post)}
             </div>
         </article>
     `
 }
 
-function getComment(comment, postid) {
-    const comment_id = `comment-${postid}-${comment.id}`;
+function getCommentForm(post) {
+    if (!Auth.isAuthenticated()) {
+        return `
+            <p class="centered" style="opacity: 0.6;">
+                <a href="login.html">Login</a>
+                or create an account to join the discussion.
+            </p>
+        `;
+    }
 
     return `
-    <div id="${comment_id}" class="forum-comment">
-        <h4>${comment.poster}</h4>
+        <form onsubmit="submitComment(event, ${post.id})">
+            <textarea
+                id="post-${post.id}-comment-field"
+                name="comment"
+                rows="3"
+                maxlength="5000"
+                placeholder="Write a comment..."
+                required
+            ></textarea>
+
+            <button type="submit">Comment</button>
+        </form>
+    `;
+}
+
+function getComment(comment, postid) {
+    const comment_id = `comment-${postid}-${comment.id}`;
+    return `
+    <div id="${comment_id}"
+     class="forum-comment ${comment.liked ? "liked" : ""}">
+        <h4>${escapeHtml(comment.poster)}</h4>
         <div class="date">${new Date(comment.date).toLocaleString("en-GB")}</div>
-        <p>${comment.content}</p>
+        <p>${escapeHtml(comment.content)}</p>
         <p class="likes">
-            ${getLikeButton(comment.likes, comment_id)}
+            ${getLikeButton(comment.likes, comment_id, comment.id)}
         </p>
     </div>
     `
 }
 
-function getLikeButton(likes, parent_id) {
+function getLikeButton(likes, parent_id, post_id) {
     return `
-    <button onClick="
-        if(document.getElementById('${parent_id}').classList.contains('liked')){
-            document.getElementById('${parent_id}-likes').innerHTML = ${likes};
-            document.getElementById('${parent_id}').classList.remove('liked');
-        } else {
-            document.getElementById('${parent_id}-likes').innerHTML = (${likes} + 1);
-            document.getElementById('${parent_id}').classList.add('liked');
-            }
-        ">
-        &hearts; <span id="${parent_id}-likes">${likes}</span>
-    </button>
-    `
+        <button onclick="toggleLike(${post_id}, '${parent_id}', this)"
+                title="${Auth.isAuthenticated()
+                    ? "Like or unlike"
+                    : "Login required to like"}">
+            &hearts;
+            <span id="${parent_id}-likes">${likes}</span>
+        </button>
+    `;
+}
+
+
+async function toggleLike(post_id, parent_id, button) {
+    if (!Auth.isAuthenticated()) {
+        alert("You must be logged in to like a post.");
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch("../api/like.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                post_id
+            })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            alert(result.message);
+            return;
+        }
+
+        document.getElementById(`${parent_id}-likes`)
+            .textContent = result.likes;
+
+        document.getElementById(parent_id)
+            .classList.toggle("liked", result.liked);
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to update likes.");
+    } finally {
+        button.disabled = false;
+    }
 }
 
 function getCommentButton(comments, parent_id) {
@@ -97,4 +158,79 @@ function submitComment(event) {
     // dont reload the page
     event.preventDefault();
     // TODO
+}
+
+async function submitComment(event, post_id) {
+    event.preventDefault();
+
+    if (!Auth.isAuthenticated()) {
+        alert("You must be logged in to comment.");
+        return;
+    }
+
+    const form = event.target;
+    const field = form.querySelector("textarea");
+    const button = form.querySelector("button");
+    const content = field.value.trim();
+
+    if (!content) {
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch("../api/comment.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                post_id,
+                content
+            })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            alert(result.message);
+            return;
+        }
+
+        field.value = "";
+
+        // Remember which comment sections were open
+        const openPosts = Array.from(
+            document.querySelectorAll(".forum-post.show")
+        ).map(post => post.id);
+
+        // Fetch updated posts
+        const posts = await loadPosts();
+
+        renderForumPosts(
+            document.getElementById("post-feed"),
+            posts
+        );
+
+        // Restore the open comment sections
+        openPosts.forEach(id => {
+            document.getElementById(id)?.classList.add("show");
+        });
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to complete the comment request.");
+    } finally {
+        button.disabled = false;
+    }
+}
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
 }

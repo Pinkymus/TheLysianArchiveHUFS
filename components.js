@@ -239,6 +239,7 @@ const component = {
     mathBox: "math_box",
     calendar: "calendar",
     accountInfo: "account_info",
+    memberContent: "member_content",
     //TODO:
     characters: "characters",
     forum: "forum",
@@ -259,6 +260,11 @@ const styledComponents = new Set([
 async function loadAccountInfo() {
     await loadComponent(component.accountInfo);
     renderAccount();
+}
+
+async function loadMemberContent() {
+    await loadComponent(component.memberContent);
+    renderMemberContent();
 }
 
 async function loadCharacterQuiz(){
@@ -355,14 +361,14 @@ async function loadAuraLevels() {
 }
 
 async function loadForumPosts() {
-    await Promise.all([
+    const [, posts] = await Promise.all([
         loadComponent(component.forum),
-        loadData()
+        loadPosts()
     ]);
 
     renderForumPosts(
         document.getElementById("post-feed"),
-        applicationData.posts
+        posts
     );
 }
 
