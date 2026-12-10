@@ -267,11 +267,23 @@
 
     <div id="footer"></div>
     <script> 
+    async function initPage() {
+            try { 
+                await Auth.init();
+            } catch (error) {
+                console.error(error);
+            }
+
         loadHeader()
         loadTranslationBox()
         loadMathBox()
         loadCalendar()
         loadFooter() 
+        
+        }
+
+        initPage();
+
     </script>
 </body>
 

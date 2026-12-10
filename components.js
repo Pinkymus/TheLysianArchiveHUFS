@@ -238,6 +238,7 @@ const component = {
     translationBox: "translation_box",
     mathBox: "math_box",
     calendar: "calendar",
+    accountInfo: "account_info",
     //TODO:
     characters: "characters",
     forum: "forum",
@@ -254,6 +255,11 @@ const styledComponents = new Set([
     "single_carousel",
     "bubble_background",
 ]);
+
+async function loadAccountInfo() {
+    await loadComponent(component.accountInfo);
+    renderAccount();
+}
 
 async function loadCharacterQuiz(){
     await loadComponent(component.characterQuiz);

@@ -42,15 +42,6 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-// if (DEMO_MODE) {
-//     echo json_encode([
-//         "success" => true,
-//         "user" => getCurrentUser()
-//     ]);
-
-//     exit;
-// }
-
 $data = json_decode(
     file_get_contents("php://input"),
     true

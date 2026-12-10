@@ -44,11 +44,20 @@
 
     <div id="footer"></div>
     <script> 
-        loadHeader()
-        loadFooter(); 
-        loadFeaturedApply();
-        loadFeaturedFanart();
-        loadFanart();
+        async function initPage() {
+            try { 
+                await Auth.init();
+            } catch (error) {
+                console.error(error);
+            }
+            loadHeader()
+            loadFooter(); 
+            loadFeaturedApply();
+            loadFeaturedFanart();
+            loadFanart();
+        }
+        initPage();
+
     </script>
 </body>
 

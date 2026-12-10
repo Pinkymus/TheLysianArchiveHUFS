@@ -12,7 +12,6 @@
 
 <body>
     <header id="header">
-        <script>loadHeader()</script>
     </header>
 
     <main>
@@ -219,9 +218,19 @@
     </main>
 
     <div id="footer"></div>
-    <script> 
-        loadFooter() 
-        initCalendarAnimation()
+    <script>
+        async function initPage() {
+            try { 
+                await Auth.init();
+            } catch (error) {
+                console.error(error);
+            }
+            loadHeader()
+            loadFooter() 
+            initCalendarAnimation()
+        }
+        initPage();
+
     </script>
 
 </body>

@@ -5,15 +5,6 @@ require_once __DIR__ . "/config.php";
 session_start();
 
 function getCurrentUser(): ?array {
-    // if (DEMO_MODE) {
-    //     return [
-    //         "id" => 0,
-    //         "username" => "TestUser",
-    //         "display_name" => "Test User",
-    //         "is_demo" => true
-    //     ];
-    // }
-
     return $_SESSION["user"] ?? null;
 }
 

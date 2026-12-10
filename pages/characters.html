@@ -40,11 +40,19 @@
 
     <div id="footer"></div>
     <script> 
-        loadHeader();
-        initializeCharacterCards();
-        loadCharacterQuiz();
-        loadBubbleCharacters();
-        loadFooter();
+        async function initPage() {
+            try { 
+                await Auth.init();
+            } catch (error) {
+                console.error(error);
+            }
+            loadHeader();
+            initializeCharacterCards();
+            loadCharacterQuiz();
+            loadBubbleCharacters();
+            loadFooter();
+        }
+        initPage();
     </script>
 </body>
 

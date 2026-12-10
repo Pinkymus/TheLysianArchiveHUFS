@@ -12,9 +12,7 @@
 </head>
 
 <body>
-    <header id="header">
-        <script>loadHeader()</script>
-    </header>
+    <header id="header"></header>
 
     <main>
         <section class="welcome-section" style='
@@ -57,9 +55,7 @@
             </p>
         </section>
 
-        <section id="aura-levels" class="main-section">
-            <script>loadAuraLevels()</script>
-        </section>
+        <section id="aura-levels" class="main-section"></section>
 
         <div class="container carousel">
             <section id="aura-biology" class="main-section half-background" style="flex: 2;
@@ -140,7 +136,21 @@
     </main>
 
     <div id="footer"></div>
-    <script> loadFooter() </script>
+    <script> 
+        async function initPage() {
+            try { 
+                await Auth.init();
+            } catch (error) {
+                console.error(error);
+            }
+
+            loadHeader();
+            loadAuraLevels()
+            loadFooter();
+        }
+
+        initPage();
+    </script>
 </body>
 
 </html>
