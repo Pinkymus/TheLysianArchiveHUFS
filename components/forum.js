@@ -14,6 +14,7 @@ function getPost(post) {
     const post_id = `post-${post.id}`;
     let all_comments = "";
     all_comments += post.comments.map(c => getComment(c, post.id)).join("<hr>");
+    const img = getSafeImageUrl(post.img);
 
     return `
         <article id="${post_id}"
@@ -23,14 +24,28 @@ function getPost(post) {
             <div  class="date">${new Date(post.date).toLocaleString("en-GB")}</div>
 
             <div style="
-                text-align:center;
-                background-image: ${post.img? 
-                    `linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('${assetPath(post.img)}')`
+                text-align: center;
+                background-image: ${img
+                    ? `linear-gradient(
+                        rgba(255,255,255,0.8),
+                        rgba(255,255,255,0.8)
+                    ), url('${img}')`
                     : "none"};
                 background-size: cover;
                 background-position: center;
-                overflow:hidden;
-                ">${post.img ? `<img src='${assetPath(post.img)}' width='auto' height='500px' style="display: block; margin: auto">` : ""}
+                overflow: hidden;
+            ">
+                ${img
+                    ? `<img src="${img}"
+                            alt="Post image"
+                            style="
+                                display: block;
+                                margin: auto;
+                                max-width: 100%;
+                                max-height: 500px;
+                                object-fit: contain;
+                            ">`
+                    : ""}
             </div>
 
             ${post.content.map(c => `<p>${escapeHtml(c)}</p>`).join("")}
@@ -233,4 +248,24 @@ function escapeHtml(value) {
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;")
         .replaceAll("'", "&#39;");
+}
+
+
+function getSafeImageUrl(img) {
+    if (!img) {
+        return "";
+    }
+
+    try {
+        const url = new URL(assetPath(img), document.baseURI);
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+            return "";
+        }
+
+        return escapeHtml(url.href.replaceAll("'", "%27"));
+
+    } catch {
+        return "";
+    }
 }

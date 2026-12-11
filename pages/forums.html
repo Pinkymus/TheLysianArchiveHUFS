@@ -14,6 +14,7 @@
     <header id="header"></header>
     
     <main>
+        <div id="create-post" class="main-section" style="max-width: 65%; margin: auto; margin-bottom: 20px;"></div>
         <div id="post-feed"></div>
     </main>
 
@@ -25,9 +26,10 @@
             } catch (error) {
                 console.error(error);
             }
-            loadHeader()
-            loadForumPosts()
-            loadFooter() 
+            loadHeader();
+            loadCreatePost();
+            loadForumPosts();
+            loadFooter();
         }
         initPage();
         

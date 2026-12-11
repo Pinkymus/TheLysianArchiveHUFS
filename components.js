@@ -240,6 +240,7 @@ const component = {
     calendar: "calendar",
     accountInfo: "account_info",
     memberContent: "member_content",
+    createPost: "create_post",
     //TODO:
     characters: "characters",
     forum: "forum",
@@ -255,11 +256,17 @@ const styledComponents = new Set([
     "navigation_bar",
     "single_carousel",
     "bubble_background",
+    "create_post",
 ]);
 
 async function loadAccountInfo() {
     await loadComponent(component.accountInfo);
     renderAccount();
+}
+
+async function loadCreatePost() {
+    await loadComponent(component.createPost);
+    renderCreatePost();
 }
 
 async function loadMemberContent() {
